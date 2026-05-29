@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import com.unicauca.pacomer.domain.model.CartItem
 import com.unicauca.pacomer.domain.model.Extra
 import com.unicauca.pacomer.domain.model.Product
@@ -47,7 +48,12 @@ fun ProductDetailScreen(
             modifier = Modifier.fillMaxWidth().height(280.dp).background(Color(0xFFE5E7EB)),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Rounded.Image, contentDescription = null, tint = Color.Gray, modifier = Modifier.size(64.dp))
+            AsyncImage(
+                model = product.imageUrl,
+                contentDescription = product.name,
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
             Box(modifier = Modifier.fillMaxSize().background(
                 Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.5f), Color.Transparent), 0f, 300f)
             ))

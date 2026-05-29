@@ -14,10 +14,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import com.unicauca.pacomer.domain.model.Product
 import com.unicauca.pacomer.ui.theme.*
 
@@ -42,15 +44,15 @@ fun ProductCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             // TODO: Cambiaremos esto por Kamel/Coil3 Image después
-            Box(
+            AsyncImage(
+                model = product.imageUrl,
+                contentDescription = "Imagen de ${product.name}",
+                contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(96.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(Color(0xFFEEEEEE)),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("Img", color = Color.Gray, fontSize = 12.sp)
-            }
+                    .background(Color(0xFFEEEEEE))
+            )
 
             Spacer(modifier = Modifier.width(16.dp))
 

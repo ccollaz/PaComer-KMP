@@ -12,9 +12,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import com.unicauca.pacomer.domain.model.Restaurant
 import com.unicauca.pacomer.ui.theme.*
 
@@ -35,7 +37,10 @@ fun RestaurantCard(
         Column {
             Box(contentAlignment = Alignment.TopEnd) {
                 // TODO: Reemplazar por librería de Imagen KMP
-                Box(
+                AsyncImage(
+                    model = restaurant.imageUrl,
+                    contentDescription = "Imagen de ${restaurant.name}",
+                    contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(160.dp)

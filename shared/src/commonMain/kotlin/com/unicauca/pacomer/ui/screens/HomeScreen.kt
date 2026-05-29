@@ -1,5 +1,6 @@
 package com.unicauca.pacomer.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -15,12 +16,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.unicauca.pacomer.domain.model.Restaurant
 import com.unicauca.pacomer.ui.components.RestaurantCard
+import org.jetbrains.compose.resources.painterResource
+import pacomer.shared.generated.resources.Res
+import pacomer.shared.generated.resources.logo_pacomer
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -45,6 +50,7 @@ fun HomeScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .statusBarsPadding() // 👈 ¡ESTA LÍNEA HACE LA MAGIA!
         ) {
             // 1. CABECERA (Logo y Perfil)
             Row(
@@ -56,15 +62,14 @@ fun HomeScreen(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     // TODO: Reemplazar por Res.drawable.logo_pacomer más adelante
-                    Box(
+                    Image(
+                        painter = painterResource(Res.drawable.logo_pacomer),
+                        contentDescription = "Logo Pa' Comer",
+                        contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .size(40.dp)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(Color(0xFFF97316)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(Icons.Rounded.Fastfood, contentDescription = "Logo", tint = Color.White)
-                    }
+                    )
                     Spacer(modifier = Modifier.width(12.dp))
                     Text("Pa' comer", fontWeight = FontWeight.Black, fontSize = 24.sp, color = Color(0xFF111827))
                 }

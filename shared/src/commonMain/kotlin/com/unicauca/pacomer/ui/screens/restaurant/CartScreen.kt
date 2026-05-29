@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import com.unicauca.pacomer.domain.model.CartItem
 import com.unicauca.pacomer.domain.model.Product
 import com.unicauca.pacomer.ui.components.formatCurrency
@@ -113,9 +114,12 @@ fun GroupedCartItemCard(product: Product, variations: List<CartItem>, onRemoveGr
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             Row(modifier = Modifier.fillMaxWidth().clickable { expanded = !expanded }.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(modifier = Modifier.size(64.dp).clip(RoundedCornerShape(16.dp)).background(Color(0xFFEEEEEE)), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Rounded.Image, contentDescription = null, tint = Color.Gray)
-                }
+                AsyncImage(
+                    model = product.imageUrl,
+                    contentDescription = product.name,
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                    modifier = Modifier.size(64.dp).clip(RoundedCornerShape(16.dp)).background(Color(0xFFEEEEEE))
+                )
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(product.name, fontWeight = FontWeight.Bold, color = DarkGray, fontSize = 16.sp)

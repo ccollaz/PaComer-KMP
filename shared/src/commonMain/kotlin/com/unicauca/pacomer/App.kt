@@ -21,12 +21,23 @@ import com.unicauca.pacomer.ui.theme.PaComerTheme
 import com.unicauca.pacomer.ui.viewmodel.RestaurantMenuViewModel
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
+import coil3.ImageLoader
+import coil3.compose.setSingletonImageLoaderFactory
+import coil3.request.crossfade
+import coil3.network.ktor3.KtorNetworkFetcherFactory
 
 @Serializable
 data class DetailScreenRoute(val productId: String)
 
 @Composable
 fun App() {
+    setSingletonImageLoaderFactory { context ->
+        ImageLoader.Builder(context)
+            .components { add(KtorNetworkFetcherFactory()) }
+            .crossfade(true)
+            .build()
+    }
+
     PaComerTheme {
         val viewModel = remember { RestaurantMenuViewModel() }
         val navController = rememberNavController()
