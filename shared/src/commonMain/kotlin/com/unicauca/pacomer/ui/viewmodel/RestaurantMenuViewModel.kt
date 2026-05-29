@@ -2,6 +2,7 @@ package com.unicauca.pacomer.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.unicauca.pacomer.data.local.DatabaseManager
 import com.unicauca.pacomer.data.repository.MockRestaurantRepository
 import com.unicauca.pacomer.domain.model.CartItem
 import com.unicauca.pacomer.domain.model.Product
@@ -100,12 +101,19 @@ class RestaurantMenuViewModel : ViewModel() {
         currentRestaurantId = restaurantId
         val menu = _restaurantsList.value.find { it.id == restaurantId }?.menu ?: emptyList()
         _currentMenu.value = menu
-        // loadSavedCart() // TODO: Implementar base de datos local KMP
+
+        // Cargamos el carrito guardado
+        _cartItems.value = DatabaseManager.getCart()
+
+        // Cargamos el perfil guardado
+        _userProfile.value = DatabaseManager.getUserProfile()
     }
 
     fun saveUserProfile(name: String, whatsapp: String, address: String, neighborhood: String, details: String) {
-        _userProfile.value = UserProfile(name, whatsapp, address, neighborhood, details)
-        // TODO: Guardar en persistencia local KMP
+        val newProfile = UserProfile(name, whatsapp, address, neighborhood, details)
+        _userProfile.value = newProfile
+        // Guardamos en persistencia local KMP
+        DatabaseManager.saveUserProfile(newProfile)
     }
 
     fun addToCart(product: Product) {
@@ -130,22 +138,30 @@ class RestaurantMenuViewModel : ViewModel() {
             currentCart.add(item)
         }
         _cartItems.value = currentCart
+
+        DatabaseManager.saveCart(currentCart)
     }
 
     fun removeCartItem(itemToRemove: CartItem) {
         val currentList = _cartItems.value.toMutableList()
         currentList.remove(itemToRemove)
         _cartItems.value = currentList
+
+        DatabaseManager.saveCart(currentList)
     }
 
     fun removeAllOfProduct(productId: String) {
         val currentList = _cartItems.value.toMutableList()
         currentList.removeAll { it.product.id == productId }
         _cartItems.value = currentList
+
+        DatabaseManager.saveCart(currentList)
     }
 
     fun clearCart() {
         _cartItems.value = emptyList()
+
+        DatabaseManager.clearCart()
     }
 
     fun generateWhatsAppMessage(restaurantName: String): String {
