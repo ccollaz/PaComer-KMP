@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "405344610530",
+    "project_id": "pacomer-eb903",
+    "storage_bucket": "pacomer-eb903.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:405344610530:android:bd8b137a1255a1af2856bb",
+        "android_client_info": {
+          "package_name": "com.unicauca.pacomer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyACuyYCJ15ve-j5zVUPRNFihB7SIfLBw48"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
