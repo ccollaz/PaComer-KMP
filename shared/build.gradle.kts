@@ -6,7 +6,6 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
-    alias(libs.plugins.googleServices)
 
 }
 
@@ -43,6 +42,12 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(project.dependencies.platform("com.google.firebase:firebase-bom:33.1.0"))
+            implementation(libs.firebase.firestore)
+        }
+
+        iosMain.dependencies {
+            // 👇 Solo iOS usa GitLive
+            implementation(libs.firebase.firestore)
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -60,16 +65,42 @@ kotlin {
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.coil.compose)
             implementation(libs.coil.network.ktor3)
-            implementation(libs.firebase.firestore)
-            implementation("io.ktor:ktor-client-core:3.0.0")
-            implementation("io.ktor:ktor-client-cio:3.0.0")
+            implementation(libs.ktor.client.core)
+            // ❌ Quitar: firebase.firestore, firebase.admin, protobuf.java aquí
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+        }
+
+        val jvmMain by getting {
+            dependencies {
+                implementation(libs.ktor.client.cio)
+                // ✅ Admin SDK — trae su propio protobuf-java, sin javalite
+                implementation("com.google.cloud:google-cloud-firestore:3.20.0")
+            }
         }
     }
 }
 
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
+}
+
+configurations.all {
+    // Solo actúa sobre configuraciones JVM/Desktop
+    if (name.contains("jvm", ignoreCase = true) ||
+        name.contains("desktop", ignoreCase = true)) {
+
+        // Excluir javalite completamente del classpath JVM
+        exclude(group = "com.google.protobuf", module = "protobuf-javalite")
+
+        resolutionStrategy.eachDependency {
+            // Si algo pide javalite, redirigir a java completo
+            if (requested.group == "com.google.protobuf" &&
+                requested.name == "protobuf-javalite") {
+                useTarget("com.google.protobuf:protobuf-java:3.25.3")
+                because("JVM requiere protobuf-java, no javalite")
+            }
+        }
+    }
 }

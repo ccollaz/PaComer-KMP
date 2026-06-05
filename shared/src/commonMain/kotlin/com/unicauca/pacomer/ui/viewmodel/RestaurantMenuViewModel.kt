@@ -11,7 +11,8 @@ import com.unicauca.pacomer.domain.model.UserProfile
 import com.unicauca.pacomer.ui.components.formatCurrency
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.*
-import com.unicauca.pacomer.data.repository.FirebaseRestaurantRepository
+import com.unicauca.pacomer.data.repository.RestaurantRepository
+import com.unicauca.pacomer.data.repository.provideRestaurantRepository
 import kotlinx.coroutines.launch
 
 enum class SortOrder { NONE, PRICE_ASC, PRICE_DESC }
@@ -20,7 +21,7 @@ class RestaurantMenuViewModel : ViewModel() {
 
     // --- REPOSITORIOS ---
     // Temporalmente usamos el Mock para no depender de Firebase en esta primera etapa
-    private val repository = FirebaseRestaurantRepository()
+    private val repository: RestaurantRepository = provideRestaurantRepository()
 
     // --- ESTADOS DE DATOS ---
     private val _restaurantsList = MutableStateFlow<List<Restaurant>>(emptyList())
