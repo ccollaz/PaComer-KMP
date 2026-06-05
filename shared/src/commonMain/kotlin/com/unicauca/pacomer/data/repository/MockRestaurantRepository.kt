@@ -3,8 +3,14 @@ package com.unicauca.pacomer.data.repository
 import com.unicauca.pacomer.domain.model.Extra
 import com.unicauca.pacomer.domain.model.Product
 import com.unicauca.pacomer.domain.model.Restaurant
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 
-object MockRestaurantRepository {
+object MockRestaurantRepository : RestaurantRepository{
+
+    override fun getRestaurantsFlow(): Flow<List<Restaurant>> {
+        return flowOf(getRestaurantsList())
+    }
 
     private val mockMenu = listOf(
         Product("d1", "Empanaditas de Pipián", "Con ají de maní tradicional. Porción de 6 unidades.", 8500.0, "Entradas", "",
@@ -36,7 +42,7 @@ object MockRestaurantRepository {
         id = "r1", name = "El Rincón Patojo", description = "Comida típica • Antojos tradicionales", rating = 4.8, deliveryTime = "15-25 min", menu = mockMenu
     )
 
-    fun getRestaurantsList(): List<Restaurant> = listOf(
+     fun getRestaurantsList(): List<Restaurant> = listOf(
         Restaurant(id = "r1", name = "Mora Castilla", description = "Comida típica • Antojos tradicionales", rating = 4.8, deliveryTime = "15-25 min", menu = mockMenu, imageUrl = "https://images.unsplash.com/photo-1555396273-367ea4eb4db5", accountNumberNequi = "3124578900", accountNumberBreb = "9876543210"),
         Restaurant(id = "r2", name = "Pizzería El Taller", description = "Pizzas artesanales • Horno de leña", rating = 4.5, deliveryTime = "30-45 min", menu = emptyList(), imageUrl = "https://images.unsplash.com/photo-1574071318508", accountNumberNequi = "3258963012", accountNumberBreb = "9876543210")
     )

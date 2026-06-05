@@ -4,6 +4,8 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.googleServices)
+
 }
 
 kotlin {
@@ -18,8 +20,9 @@ dependencies {
 
     implementation(libs.compose.uiToolingPreview)
     debugImplementation(libs.compose.uiTooling)
-    implementation(platform("com.google.firebase:firebase-bom:33.1.0"))
-    implementation("com.google.firebase:firebase-common-ktx")
+    implementation(platform(libs.firebase.bom))
+    implementation("com.google.firebase:firebase-common-ktx:21.0.0")
+
 }
 
 android {

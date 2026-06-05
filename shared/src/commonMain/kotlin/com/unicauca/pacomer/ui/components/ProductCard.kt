@@ -45,13 +45,20 @@ fun ProductCard(
         ) {
             // TODO: Cambiaremos esto por Kamel/Coil3 Image después
             AsyncImage(
+
                 model = product.imageUrl,
                 contentDescription = "Imagen de ${product.name}",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(96.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(Color(0xFFEEEEEE))
+                    .background(Color(0xFFEEEEEE)),
+                onError = { state ->
+                    println("❌ ERROR en el producto '${product.name}'")
+                    println("🔗 URL que intentó leer: '${product.imageUrl}'")
+                    println("💥 Motivo del fallo: ${state.result.throwable.message}")
+                    state.result.throwable.printStackTrace()
+                }
             )
 
             Spacer(modifier = Modifier.width(16.dp))
