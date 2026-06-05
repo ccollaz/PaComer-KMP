@@ -14,7 +14,19 @@ class MobileFirebaseRepository : RestaurantRepository {
     override fun getRestaurantsFlow(): Flow<List<Restaurant>> {
         return firestore.collection("restaurants").snapshots.map { querySnapshot ->
             querySnapshot.documents.map { document ->
-                document.data<Restaurant>()
+
+                // 1. GitLive mapea el restaurante automáticamente
+                val restaurant = document.data<Restaurant>()
+
+                // 2. Interceptamos y limpiamos las URLs de los espacios en blanco
+                restaurant.copy(
+                    imageUrl = restaurant.imageUrl.trim(),
+                    menu = restaurant.menu.map { product ->
+                        product.copy(
+                            imageUrl = product.imageUrl.trim()
+                        )
+                    }
+                )
             }
         }
     }

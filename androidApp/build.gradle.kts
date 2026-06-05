@@ -21,7 +21,8 @@ dependencies {
     implementation(libs.compose.uiToolingPreview)
     debugImplementation(libs.compose.uiTooling)
     implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.common.ktx)
+    implementation("com.google.firebase:firebase-common-ktx:21.0.0")
+
 }
 
 android {

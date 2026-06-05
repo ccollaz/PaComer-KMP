@@ -43,6 +43,7 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(project.dependencies.platform("com.google.firebase:firebase-bom:33.1.0"))
             implementation(libs.firebase.firestore)
+            implementation(libs.ktor.client.okhttp)
         }
 
         iosMain.dependencies {
